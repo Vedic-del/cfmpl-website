@@ -1,6 +1,6 @@
 /**
- * Key transactions and notable clients, from the firm's Corporate Profile
- * (July 2026). Deal sizes are in USD million as of the date of mandate or
+ * Selected transactions and notable clients, from the firm's Corporate
+ * Profile (July 2026). Deal sizes are in USD million as of the date of mandate or
  * sanction, as the profile states them. The CFM ARC pages of the profile are
  * not used here: CFM ARC is a separate company.
  */
@@ -49,17 +49,12 @@ const list: readonly KeyTransaction[] = [
 /** Largest first. */
 export const keyTransactions: readonly KeyTransaction[] = [...list].sort((a, b) => b.usdMn - a.usdMn);
 
-const totalMn = list.reduce((s, t) => s + t.usdMn, 0);
-
-/** Totals, computed from the list so they never drift from it. */
-export const trackRecord = {
-  count: list.length,
-  totalMn,
-  /** e.g. "USD 1.7 bn" (rounded down to one decimal). */
-  totalLabel: `USD ${(Math.floor(totalMn / 100) / 10).toFixed(1)} bn`,
-  largestMn: Math.max(...list.map((t) => t.usdMn)),
-  note: "Deal sizes in USD million as of the date of mandate or sanction.",
-} as const;
+/**
+ * A selection only: these are some of the larger transactions, not the whole
+ * record. Never publish a count or a sum of this list (the firm's own figure
+ * for everything arranged is firm.arranged).
+ */
+export const trackRecordNote = "A selection of transactions. Deal sizes in USD million as of the date of mandate or sanction.";
 
 export function formatUsdMn(v: number) {
   return `USD ${v.toLocaleString("en-IN", { maximumFractionDigits: 1 })} mn`;

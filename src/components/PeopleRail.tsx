@@ -42,6 +42,15 @@ export function PeopleRail({ people, groupId, label }: { people: readonly Person
       <ul aria-label={label} className="mt-8 border-t border-line md:hidden">
         {people.map((p, i) => (
           <li key={p.slug} id={`${p.slug}-m`} className="border-b border-line">
+            {p.bio.length === 0 ? (
+              <div className="flex items-center gap-4 py-5">
+                <Portrait person={p} className="w-14 shrink-0 [&_span]:text-[1.05rem]" />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-[1.15rem] leading-snug font-medium">{p.name}</span>
+                  <span className="mt-1 block text-[13px] leading-snug text-grey">{p.role}</span>
+                </span>
+              </div>
+            ) : (
             <details className="group/p" open={i === 0}>
               <summary className="flex cursor-pointer list-none items-center gap-4 py-5 [&::-webkit-details-marker]:hidden">
                 <Portrait person={p} className="w-14 shrink-0 [&_span]:text-[1.05rem]" />
@@ -63,6 +72,7 @@ export function PeopleRail({ people, groupId, label }: { people: readonly Person
                 ))}
               </div>
             </details>
+            )}
           </li>
         ))}
       </ul>

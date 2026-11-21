@@ -97,20 +97,30 @@ export default function ContactPage() {
 
       <Section tone="dark" labelledBy="offices-h">
         <SectionHeading id="offices-h" dark title="Our Offices" />
-        <div className="mt-10 grid grid-cols-3 gap-px bg-line-dark md:mt-12 lg:grid-cols-4">
-          <div className="col-span-3 bg-deep py-7 md:py-9 lg:col-span-1 lg:pr-7">
-            <p className="font-display text-[13px] text-brand-light">{hq.role}</p>
-            <h3 className="mt-3 font-display text-[1.4rem]">{hq.city}</h3>
-            <p className="mt-4 text-[14.5px] leading-7 text-warm/70">{hq.lines.slice(0, 2).join(", ")}</p>
-          </div>
-          {branches.map((b) => (
-            <div key={b.city} className="bg-deep py-6 pr-3 max-lg:[&:not(:nth-child(2))]:pl-4 md:py-9 lg:px-7">
-              <p className="font-display text-[13px] text-brand-light">{b.role}</p>
-              <h3 className="mt-3 font-display text-[1.1rem] sm:text-[1.4rem]">{b.city}</h3>
+        <div className="mt-10 grid gap-px bg-line-dark sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
+          {[hq, ...branches].map((o) => (
+            <div key={o.city} className="bg-deep py-7 sm:pr-6 md:py-9 lg:px-7 lg:first:pl-0">
+              <p className="font-display text-[13px] text-brand-light">{o.role}</p>
+              <h3 className="mt-3 font-display text-[1.4rem]">{o.city}</h3>
+              <address className="mt-4 text-[14.5px] leading-7 not-italic text-warm/70">
+                {o.lines.map((l) => (
+                  <span key={l} className="block">
+                    {l}
+                  </span>
+                ))}
+              </address>
+              {"phone" in o && o.phone ? (
+                <a href={o.phone.href} className="link-draw mt-2 inline-flex min-h-11 items-center text-[14.5px] text-warm/85">
+                  {o.phone.display}
+                </a>
+              ) : null}
             </div>
           ))}
         </div>
-        <p className="mt-6 text-[14px] text-warm/60">Enquiries for every office go through the head office in Mumbai.</p>
+        <p className="mt-6 text-[14px] text-warm/60">
+          We also have representatives in {firm.representatives.slice(0, -1).join(", ")} and{" "}
+          {firm.representatives[firm.representatives.length - 1]}.
+        </p>
       </Section>
     </>
   );

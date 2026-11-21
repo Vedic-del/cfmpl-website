@@ -13,6 +13,8 @@ export const firm = {
   // From the firm's regulatory notice on cfml.in.
   sebiRegistrationNo: "INM000012052" as string | null,
   sebiCategory: "Category I Merchant Banker",
+  /** Value of transactions arranged and executed since 1991 (cfml.in). */
+  arranged: "USD 40 bn+",
   foundedYear: 1991,
   url: "https://www.cfml.in",
 
@@ -36,11 +38,29 @@ export const firm = {
       role: "Head Office",
       city: "Mumbai",
       lines: ["2nd Floor, Wakefield House", "Sprott Road, Ballard Estate", "Mumbai 400 038"],
+      phone: { display: "+91 22 4783 6944", href: "tel:+912247836944" },
     },
-    { role: "Office", city: "New Delhi", lines: [] as string[] },
-    { role: "Office", city: "Chennai", lines: [] as string[] },
-    { role: "Office", city: "Ahmedabad", lines: [] as string[] },
+    {
+      role: "Office",
+      city: "New Delhi",
+      lines: ["701, 7th Floor, Bhikaji Cama Bhawan", "Bhikaji Cama Place", "New Delhi 110 066"],
+      phone: { display: "+91 11 4606 5800", href: "tel:+911146065800" },
+    },
+    {
+      role: "Office",
+      city: "Chennai",
+      lines: ["550, 4th Floor, Hall Markk Towers", "TTK Road, Alwarpet", "Chennai 600 018"],
+      phone: { display: "+91 44 4203 1545", href: "tel:+914442031545" },
+    },
+    {
+      role: "Office",
+      city: "Ahmedabad",
+      lines: ["Block No. A/1003, West Gate, near YMCA Club", "SG Highway, Makarba", "Ahmedabad 380 051"],
+      phone: { display: "+91 79 6611 8554", href: "tel:+917966118554" },
+    },
   ],
+  /** Cities with a CFM representative but no office (Corporate Profile, July 2026). */
+  representatives: ["Hyderabad", "Bengaluru", "Kolkata", "Pune", "Aurangabad"],
 
   arc: {
     name: "CFM Asset Reconstruction Private Limited",

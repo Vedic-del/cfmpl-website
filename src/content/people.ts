@@ -72,8 +72,18 @@ export const board: readonly Person[] = [
 ] as const;
 
 /**
- * Management. The president is the only member published so far.
+ * Management. The CEO's biography is to follow from the firm; until then the
+ * site shows his name and title only.
  */
+export const ceo: Person = {
+  slug: "nasim-ahmed",
+  name: "Nasim Ahmed",
+  role: "Chief Executive Officer",
+  summary: "",
+  bio: [],
+  photo: null,
+};
+
 export const president: Person = {
   slug: "r-ramnath",
   name: "R. Ramnath",
@@ -87,17 +97,6 @@ export const president: Person = {
 };
 
 export const advisors: readonly Person[] = [
-  {
-    slug: "pradeep-kelshikar",
-    name: "Pradeep Kelshikar",
-    role: "Advisor",
-    summary: "Thirty-five years with State Bank of India. Former Chief General Manager, Credit Review.",
-    bio: [
-      "Pradeep Kelshikar spent more than thirty-five years with State Bank of India across business development, corporate finance and organisational strategy.",
-      "As Chief General Manager of the Credit Review Department at SBI's Corporate Centre in Mumbai, he chaired the committee empowered to sanction large corporate loans. He was also Chief General Manager of the Commercial Clients Group for South India and, earlier, as General Manager, headed the Corporate Accounts Group in Mumbai and Delhi.",
-    ],
-    photo: null,
-  },
   {
     slug: "murali-ramaswami",
     name: "Murali Ramaswami",
@@ -167,6 +166,6 @@ export const advisors: readonly Person[] = [
   },
 ] as const;
 
-export const management: readonly Person[] = [president];
+export const management: readonly Person[] = [ceo, president];
 
 export const allPeople = [...board, ...management, ...advisors];

@@ -12,7 +12,7 @@ import { firm } from "@/content/firm";
 import { imagery, imgAttrs, type Photo } from "@/content/imagery";
 import { practices, type Practice } from "@/content/services";
 import { caseStudies } from "@/content/transactions";
-import { advisoryClients, merchantBankingClients, trackRecord } from "@/content/clients";
+import { advisoryClients, merchantBankingClients } from "@/content/clients";
 import { LogoWall } from "@/components/LogoWall";
 import { TrackRecord } from "@/components/TrackRecord";
 
@@ -31,7 +31,7 @@ const plates: Record<string, Photo> = {
 
 const index = [
   ...practices.map((p) => ({ id: p.slug, label: p.name })),
-  { id: "transactions", label: "Track record" },
+  { id: "transactions", label: "Selected transactions" },
   { id: "clients", label: "Clients" },
 ];
 
@@ -168,7 +168,7 @@ export default function ServicesPage() {
               className="scroll-mt-36 border-t border-line py-18 md:py-24 lg:scroll-mt-20"
             >
               <h2 id="transactions-h" className="display max-w-[22ch]">
-                {trackRecord.totalLabel} <Muted>across {trackRecord.count} key mandates.</Muted>
+                {firm.arranged} arranged since 1991. <Muted>A selection of our mandates.</Muted>
               </h2>
               <p className="lede mt-6 max-w-[60ch] text-grey">
                 Loan syndication, restructuring, securitisation and bond placements for state bodies, developers, banks

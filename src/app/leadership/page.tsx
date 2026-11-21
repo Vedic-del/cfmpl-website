@@ -25,7 +25,7 @@ export default function LeadershipPage() {
             Decades in banking, <Muted dark>finance and public policy.</Muted>
           </>
         }
-        lede="The board sets the firm's direction and standards. Management runs its work."
+        lede="A board of bankers and finance professionals sets the firm's direction. A panel of full-time senior advisors works with the team on every mandate."
         photo={imagery.governance}
         actions={
           <Link href="/contact" className="btn btn--light">

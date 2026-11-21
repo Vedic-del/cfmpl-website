@@ -9,7 +9,8 @@ import { Muted, SectionHeading } from "@/components/SectionHeading";
 import { LogoWall } from "@/components/LogoWall";
 import { imagery, imgAttrs } from "@/content/imagery";
 import { practices } from "@/content/services";
-import { advisoryClients, formatUsdMn, keyTransactions, merchantBankingClients, trackRecord } from "@/content/clients";
+import { advisoryClients, formatUsdMn, keyTransactions, merchantBankingClients, trackRecordNote } from "@/content/clients";
+import { firm } from "@/content/firm";
 
 const plates = {
   "transaction-advisory": imagery.transactionAdvisory,
@@ -19,7 +20,7 @@ const plates = {
 
 const facts = [
   { figure: "1991", label: "Founded in Kolkata" },
-  { figure: "USD 40 bn+", label: "Transactions arranged" },
+  { figure: firm.arranged, label: "Transactions arranged" },
   { figure: "SEBI Cat. I", label: "Merchant banker" },
   { figure: "4 offices", label: "Head office in Mumbai" },
 ];
@@ -80,7 +81,7 @@ export default function HomePage() {
               size="lg"
               title={
                 <>
-                  {trackRecord.totalLabel} <Muted dark>across {trackRecord.count} key mandates.</Muted>
+                  Some of our larger mandates, <Muted dark>from loan syndication to Tier II bonds.</Muted>
                 </>
               }
             />
@@ -99,7 +100,7 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-[13px] text-warm/70">{trackRecord.note}</p>
+          <p className="mt-5 text-[13px] text-warm/70">{trackRecordNote}</p>
         </div>
       </section>
 

@@ -107,6 +107,7 @@ export default function AboutPage() {
               What we bring <Muted>to every mandate.</Muted>
             </>
           }
+          lede="Our team is made up of chartered accountants, cost and management accountants, MBAs, company secretaries and law graduates."
         />
         <div className="mt-14 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
           {approach.map((a) => (
