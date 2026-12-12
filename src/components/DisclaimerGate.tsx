@@ -59,7 +59,7 @@ export function DisclaimerGate({
       <h2 id={`${id}-t`} className="text-[1.5rem] font-medium">
         {title}
       </h2>
-      <div className="mt-6 max-h-[340px] space-y-4 overflow-y-auto pr-3 text-[14px] leading-[1.75] text-grey" tabIndex={0}>
+      <div className="mt-6 max-h-[340px] space-y-4 overflow-y-auto pr-3 text-[14px] leading-[1.75] text-grey" tabIndex={0} role="region" aria-label="Disclaimer text">
         {paragraphs.map((p, i) => (
           <p key={i}>{p}</p>
         ))}

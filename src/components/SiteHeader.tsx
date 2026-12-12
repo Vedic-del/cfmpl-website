@@ -32,10 +32,14 @@ export function SiteHeader() {
   // Lock page scroll while the menu is open.
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    // Keep keyboard focus inside the open menu: the page behind it is inert.
+    const behind = document.querySelectorAll("main, footer");
+    behind.forEach((el) => el.toggleAttribute("inert", open));
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      behind.forEach((el) => el.removeAttribute("inert"));
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);

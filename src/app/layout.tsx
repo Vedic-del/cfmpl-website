@@ -53,10 +53,12 @@ const csp = [
 const description =
   "Finding the right capital for Indian businesses since 1991: debt raising, syndication and restructuring, IPO and SME IPO advisory and stressed asset advisory. SEBI Category I Merchant Banker, Mumbai.";
 
+const ogImage = { url: "/images/hero-after-1920.webp", width: 1920, height: 1280, alt: "Mumbai's coastal road interchange from above" };
+
 export const metadata: Metadata = {
   metadataBase: new URL(firm.url),
   title: {
-    default: `${firm.legalName} | Transaction Advisory & Equity Capital Markets, Mumbai`,
+    default: "Chartered Finance Management | Merchant Banker, Mumbai",
     template: `%s | ${firm.shortName}`,
   },
   description,
@@ -67,9 +69,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: firm.legalName,
     description,
+    images: [ogImage],
   },
-  twitter: { card: "summary_large_image", title: firm.legalName, description },
-  alternates: { canonical: "/" },
+  twitter: { card: "summary_large_image", title: firm.legalName, description, images: [ogImage] },
   formatDetection: { telephone: false },
   referrer: "strict-origin-when-cross-origin",
   // Read by the taste kit's moments and checkers: a firm people hire.
@@ -87,7 +89,14 @@ export const viewport: Viewport = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "FinancialService",
+  "@id": `${firm.url}/#organization`,
   name: firm.legalName,
+  logo: `${firm.url}/brand/cfm-logo.png`,
+  identifier: [
+    { "@type": "PropertyValue", propertyID: "SEBI Registration No.", value: firm.sebiRegistrationNo },
+    { "@type": "PropertyValue", propertyID: "CIN", value: firm.cin },
+  ],
+  contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: firm.phone.display, email: firm.email.general, areaServed: "IN" },
   alternateName: [firm.shortName, "CFMPL", firm.formerName],
   url: firm.url,
   email: firm.email.general,

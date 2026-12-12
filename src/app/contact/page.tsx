@@ -22,6 +22,26 @@ export default function ContactPage() {
         eyebrow="Contact Us"
         title="Talk to us."
         lede="Call our Mumbai office or write to us and we will put you in touch with the right person."
+        aside={
+          <dl className="grid gap-8 border-t border-warm/20 pt-8 sm:grid-cols-2 lg:grid-cols-1 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+            <div>
+              <dt className="text-[14px] text-warm/70">Call the Mumbai office</dt>
+              <dd className="mt-2">
+                <a href={firm.phone.href} className="link-draw num font-display text-[1.75rem] leading-tight text-warm md:text-[2.25rem]">
+                  {firm.phone.display}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[14px] text-warm/70">Write to us</dt>
+              <dd className="mt-2">
+                <a href={`mailto:${firm.email.general}`} className="link-draw font-display text-[1.75rem] leading-tight text-warm md:text-[2.25rem]">
+                  {firm.email.general}
+                </a>
+              </dd>
+            </div>
+          </dl>
+        }
       />
 
       <Section tone="light" labelledBy="direct-h">
@@ -98,8 +118,8 @@ export default function ContactPage() {
       <Section tone="dark" labelledBy="offices-h">
         <SectionHeading id="offices-h" dark title="Our Offices" />
         <div className="mt-10 grid gap-px bg-line-dark sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
-          {[hq, ...branches].map((o) => (
-            <div key={o.city} className="bg-deep py-7 sm:pr-6 md:py-9 lg:px-7 lg:first:pl-0">
+          {[hq, ...branches].map((o, i) => (
+            <div key={o.city} style={{ ["--i" as string]: i }} className="reveal bg-deep py-7 sm:pr-6 md:py-9 lg:px-7 lg:first:pl-0">
               <p className="font-display text-[13px] text-brand-light">{o.role}</p>
               <h3 className="mt-3 font-display text-[1.4rem]">{o.city}</h3>
               <address className="mt-4 text-[14.5px] leading-7 not-italic text-warm/70">

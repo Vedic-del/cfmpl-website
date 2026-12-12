@@ -20,6 +20,7 @@ export function PageHero({
   natural = false,
   develop = false,
   actions,
+  aside,
   children,
 }: {
   eyebrow?: string;
@@ -29,12 +30,14 @@ export function PageHero({
   natural?: boolean;
   develop?: boolean;
   actions?: ReactNode;
+  /** Right-hand column for a hero without a photograph. */
+  aside?: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-deep text-warm">
       <div
-        className={`container-house relative z-10 py-18 md:py-24 ${photo ? "lg:grid lg:min-h-[560px] lg:grid-cols-[1.05fr_1fr] lg:items-center lg:py-0" : "md:py-28"}`}
+        className={`container-house relative z-10 py-18 md:py-24 ${photo ? "lg:grid lg:min-h-[560px] lg:grid-cols-[1.05fr_1fr] lg:items-center lg:py-0" : aside ? "md:py-28 lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-end lg:gap-16" : "md:py-28"}`}
       >
         <div className={photo ? "lg:py-24 lg:pr-16" : ""}>
           {eyebrow ? (
@@ -60,6 +63,11 @@ export function PageHero({
           ) : null}
           {children}
         </div>
+        {aside ? (
+          <div className="intro mt-12 lg:mt-0" style={{ ["--intro-delay" as string]: "560ms" }}>
+            {aside}
+          </div>
+        ) : null}
       </div>
       {photo ? (
         <div className="relative aspect-[16/10] overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[47%]">

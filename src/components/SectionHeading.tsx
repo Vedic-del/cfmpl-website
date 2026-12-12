@@ -27,7 +27,7 @@ export function SectionHeading({
   children?: ReactNode;
 }) {
   return (
-    <div className={className}>
+    <div className={`reveal ${className}`}>
       {eyebrow ? <p className={`eyebrow mb-6 ${dark ? "text-brand-light" : "text-brand"}`}>{eyebrow}</p> : null}
       <Tag
         id={id}

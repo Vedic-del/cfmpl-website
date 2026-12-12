@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowLink } from "@/components/ArrowLink";
 import { CtaBand } from "@/components/CtaBand";
@@ -8,6 +9,8 @@ import { Section } from "@/components/Section";
 import { Muted, SectionHeading } from "@/components/SectionHeading";
 import { LogoWall } from "@/components/LogoWall";
 import { imagery, imgAttrs } from "@/content/imagery";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 import { practices } from "@/content/services";
 import { advisoryClients, formatUsdMn, keyTransactions, merchantBankingClients, trackRecordNote } from "@/content/clients";
 import { firm } from "@/content/firm";
@@ -90,8 +93,8 @@ export default function HomePage() {
             </ArrowLink>
           </div>
           <ul className="mt-14 grid gap-px border border-line-dark bg-line-dark sm:grid-cols-2 lg:grid-cols-3">
-            {keyTransactions.slice(0, 6).map((t) => (
-              <li key={`${t.client}-${t.nature}`} className="flex flex-col bg-deep/80 p-6 md:p-8">
+            {keyTransactions.slice(0, 6).map((t, i) => (
+              <li key={`${t.client}-${t.nature}`} style={{ ["--i" as string]: i % 3 }} className="reveal flex flex-col bg-deep/80 p-6 md:p-8">
                 <span className="num font-display text-[2rem] leading-none tracking-[-0.02em] text-warm md:text-[2.4rem]">
                   {formatUsdMn(t.usdMn)}
                 </span>
@@ -132,10 +135,8 @@ export default function HomePage() {
             <h2 id="history-h" className="display">
               Founded in 1991, <Muted>the year India opened its economy.</Muted>
             </h2>
-            <p className="lede text-grey">
-              From one office in Kolkata to a merchant bank with four.{" "}
-              <ArrowLink href="/about">Our history</ArrowLink>
-            </p>
+            <p className="lede text-grey">From one office in Kolkata to a merchant bank with four.</p>
+            <ArrowLink href="/about" className="-mt-2 justify-self-start">Our history</ArrowLink>
           </div>
           <ol className="mo-ph__list">
             {chapters.map((c) => (

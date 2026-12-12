@@ -17,13 +17,14 @@ import type { Person } from "@/content/people";
  * spines; the open panel is scrolled into view.
  */
 export function PeopleRail({ people, groupId, label }: { people: readonly Person[]; groupId: string; label: string }) {
-  const [open, setOpen] = useState(0);
+  // Open the first person with a biography, so the rail never opens on an empty panel.
+  const [open, setOpen] = useState(() => Math.max(0, people.findIndex((p) => p.bio.length > 0)));
   const railRef = useRef<HTMLUListElement>(null);
 
   function activate(i: number) {
     setOpen(i);
     const el = railRef.current?.children[i] as HTMLElement | undefined;
-    el?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    el?.scrollIntoView({ behavior: (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"), inline: "start", block: "nearest" });
   }
 
   function onKeyDown(e: React.KeyboardEvent, i: number) {
@@ -90,8 +91,10 @@ export function PeopleRail({ people, groupId, label }: { people: readonly Person
             key={p.slug}
             id={p.slug}
             className={`relative flex shrink-0 snap-start scroll-mt-28 bg-white transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-              isOpen ? "w-[min(760px,86vw)]" : "w-[76px] md:w-[92px]"
+              isOpen ? "" : "w-[76px] md:w-[92px]"
             }`}
+            // The open panel fills whatever the closed spines (92px + 1px gap) leave, at least 760px.
+            style={isOpen ? { width: `max(min(760px, 86vw), calc(100% - ${(people.length - 1) * 93}px))` } : undefined}
           >
             <button
               type="button"
@@ -109,7 +112,7 @@ export function PeopleRail({ people, groupId, label }: { people: readonly Person
                 }`}
                 style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
               >
-                <span className="num text-[11px] font-semibold tracking-[0.16em] opacity-70">
+                <span className={`num text-[11px] font-semibold tracking-[0.16em] ${isOpen ? "" : "opacity-70"}`}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="font-medium">{p.name}</span>
@@ -127,7 +130,7 @@ export function PeopleRail({ people, groupId, label }: { people: readonly Person
                 <div className="min-w-0">
                   <h3 className="font-display text-[1.5rem] font-medium leading-tight">{p.name}</h3>
                   <p className="label mt-2 text-brand">{p.role}</p>
-                  <div className="prose-house mt-5 text-grey">
+                  <div className="prose-house mt-5 max-w-[68ch] text-grey">
                     {p.bio.map((para, j) => (
                       <p key={j}>{para}</p>
                     ))}

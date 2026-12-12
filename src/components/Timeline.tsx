@@ -7,10 +7,11 @@ export function Timeline({ entries }: { entries: readonly Entry[] }) {
       className="relative mt-14 border-t border-line-dark lg:grid lg:border-t-0 lg:before:absolute lg:before:inset-x-0 lg:before:top-0 lg:before:h-px lg:before:origin-left lg:before:bg-warm/25 lg:before:content-['']"
       style={{ gridTemplateColumns: `repeat(${entries.length}, minmax(0, 1fr))` }}
     >
-      {entries.map((e) => (
+      {entries.map((e, i) => (
         <li
           key={e.year}
-          className="group grid gap-2 border-b border-line-dark py-7 md:grid-cols-[160px_1fr] md:gap-10 lg:relative lg:block lg:border-b-0 lg:pt-10 lg:pr-8 lg:pb-0"
+          style={{ ["--i" as string]: i % 6 }}
+          className="reveal group grid gap-2 border-b border-line-dark py-7 md:grid-cols-[160px_1fr] md:gap-10 lg:relative lg:block lg:border-b-0 lg:pt-10 lg:pr-8 lg:pb-0"
         >
           <span
             aria-hidden="true"

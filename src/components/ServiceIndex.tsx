@@ -16,7 +16,7 @@ export function ServiceIndex({ items }: { items: readonly Item[] }) {
   // Keep the active link visible in the small-screen row.
   useEffect(() => {
     const el = row.current?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (row.current && el) row.current.scrollTo({ left: el.offsetLeft - 24, behavior: "smooth" });
+    if (row.current && el) row.current.scrollTo({ left: el.offsetLeft - 24, behavior: (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth") });
   }, [active]);
 
   useEffect(() => {
@@ -41,7 +41,7 @@ export function ServiceIndex({ items }: { items: readonly Item[] }) {
   const go = (i: number) => {
     const target = items[i];
     if (!target) return;
-    document.getElementById(target.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById(target.id)?.scrollIntoView({ behavior: (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"), block: "start" });
     history.replaceState(null, "", `#${target.id}`);
   };
 

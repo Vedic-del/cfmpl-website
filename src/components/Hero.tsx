@@ -62,7 +62,7 @@ export function Hero({
             <Link href="/contact" className="btn btn--light">
               Discuss a mandate
             </Link>
-            <Link href="/services" className="link-draw inline-flex min-h-12 items-center gap-2 px-2 text-[15px] font-medium text-warm">
+            <Link href="/services" className="link-draw inline-flex min-h-12 items-center gap-2 text-[15px] sm:px-2 font-medium text-warm">
               See our services <span aria-hidden="true" className="m-arrow">→</span>
             </Link>
           </div>

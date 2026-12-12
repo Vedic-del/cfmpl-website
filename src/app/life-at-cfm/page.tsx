@@ -34,7 +34,7 @@ export default function LifeAtCfmPage() {
         }
         lede={culture.intro}
         photo={imagery.offsite}
-        develop
+        natural
         actions={
           <a href="#careers" className="btn btn--light">
             See open positions
@@ -83,7 +83,7 @@ export default function LifeAtCfmPage() {
             {culture.values.map((v) => (
               <li
                 key={v.title}
-                className="group grid gap-3 border-b border-line-dark py-9 md:grid-cols-[1.4fr_1fr] md:items-baseline md:gap-12"
+                className="reveal group grid gap-3 border-b border-line-dark py-9 md:grid-cols-[1.4fr_1fr] md:items-baseline md:gap-12"
               >
                 <h3 className="font-display text-[1.5rem] leading-[1.15] tracking-[-0.01em] text-warm transition-colors duration-300 group-hover:text-brand-light md:text-[1.75rem]">
                   {v.title}

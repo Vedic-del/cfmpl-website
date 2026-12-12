@@ -9,7 +9,7 @@ export function generateStaticParams() {
   return Object.keys(movedPracticeSlugs).map((slug) => ({ slug }));
 }
 
-export const metadata: Metadata = { title: "Our Services", robots: { index: false } };
+export const metadata: Metadata = { title: "Our Services", robots: { index: false }, alternates: { canonical: "/services/" } };
 
 export default async function MovedServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

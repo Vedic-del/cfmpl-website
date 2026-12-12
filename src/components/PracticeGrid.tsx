@@ -13,8 +13,8 @@ export function PracticeGrid({
 }) {
   return (
     <ul className="grid items-start gap-10 md:grid-cols-3 md:gap-5 lg:gap-8">
-      {practices.map((p) => (
-        <li key={p.slug}>
+      {practices.map((p, i) => (
+        <li key={p.slug} className="reveal" style={{ ["--i" as string]: i }}>
           <Link href={`/services#${p.slug}`} className="m-card group block">
             <div className="m-zoom">
               <Plate

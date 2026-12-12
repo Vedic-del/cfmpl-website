@@ -32,7 +32,6 @@ export function RegulatoryNotice() {
     const dialog = ref.current;
     if (!seen && dialog && !dialog.open) {
       dialog.showModal();
-      dialog.scrollTop = 0;
     }
   }, []);
 

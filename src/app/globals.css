@@ -28,8 +28,10 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
   }
   body {
     font-family: var(--font-body);
@@ -304,6 +306,22 @@ figure:has(> img.tone-house)::after {
 .logo-tile img { filter: grayscale(1) contrast(1.05); opacity: 0.8; mix-blend-mode: multiply; transition: filter 300ms var(--m-ease), opacity 300ms var(--m-ease); }
 .logo-tile:hover img { filter: none; opacity: 1; }
 
+/* Scroll reveal: headings, cards and tiles rise 24px and fade in once as they
+   enter, driven by the scroll position itself (no script). --i staggers the
+   items of a row. Browsers without scroll timelines show everything still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up var(--m-ease-enter) both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 6%) entry calc(75% + var(--i, 0) * 6%);
+    }
+  }
+}
+@keyframes reveal-up {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+}
+
 .plate-inner {
   position: absolute;
   inset: 0;
@@ -312,6 +330,9 @@ figure:has(> img.tone-house)::after {
 @media (prefers-reduced-motion: reduce) {
   .btn, .m-card, .m-zoom img, .m-arrow, .link-draw { transition-property: color, background-color, border-color, background-size; transform: none !important; }
 }
+
+/* On olive and dark grounds the olive focus ring disappears; draw it in warm white. */
+:is(.bg-brand, .bg-deep, footer) :focus-visible { outline-color: var(--color-warm); }
 
 /* First-visit regulatory notice (components/RegulatoryNotice.tsx). */
 .reg-notice::backdrop {

@@ -24,8 +24,8 @@ export function LogoWall({
       aria-label={label}
       className={`grid grid-cols-3 border-t border-l border-line bg-white sm:grid-cols-4 ${wide === 5 ? "lg:grid-cols-5" : "lg:grid-cols-6"} ${className}`}
     >
-      {logos.map((l) => (
-        <li key={l.file} className="logo-tile flex aspect-[3/2] items-center justify-center border-r border-b border-line p-3 sm:p-5 md:p-6">
+      {logos.map((l, i) => (
+        <li key={l.file} style={{ ["--i" as string]: i % wide }} className="reveal logo-tile flex aspect-[3/2] items-center justify-center border-r border-b border-line p-3 sm:p-5 md:p-6">
           {/* eslint-disable-next-line @next/next/no-img-element -- small fixed logo files, no responsive variants */}
           <img src={`${basePath}${l.file}`} alt={l.name} loading="lazy" className="max-h-full max-w-full object-contain" />
         </li>

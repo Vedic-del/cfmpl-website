@@ -19,7 +19,7 @@
  * - The firm's own photographs of its people, from the event gallery on
  *   cfml.in. Shown in natural colour.
  *
- * Local files live in public/images as name-640/1080/1920.webp; reference them
+ * Local files live in public/images as name-640/1080/1280/1920.webp; reference them
  * here as /images/name.webp and the image loader picks the size.
  */
 
@@ -86,7 +86,7 @@ export const moments: readonly (Photo & { title: string; year: string })[] = [
 ];
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const widths = [640, 1080, 1920] as const;
+const widths = [640, 1080, 1280, 1920] as const;
 
 /**
  * src and srcSet for a plain <img> (the taste kit's moments take a plain
